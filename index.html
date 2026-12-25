@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zippto Night Owl Dashboard</title>
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Inter,sans-serif;
+background:#F8F7FC;
+color:#292044;
+}
+
+.sidebar{
+position:fixed;
+width:225px;
+height:100vh;
+background:white;
+border-right:1px solid #eee8fa;
+padding:30px 19px;
+}
+
+.logo{
+font-size:30px;
+font-weight:900;
+color:#7138E8;
+margin-bottom:5px;
+}
+
+.logo-sub{
+font-size:10px;
+letter-spacing:2px;
+color:#988DAF;
+margin-bottom:40px;
+}
+
+.nav{
+padding:14px;
+margin:8px 0;
+border-radius:12px;
+font-size:13px;
+font-weight:600;
+color:#756B91;
+cursor:pointer;
+transition:.3s;
+}
+
+.nav:hover,.nav.active{
+background:linear-gradient(100deg,#7138E8,#A57AF5);
+color:white;
+transform:translateX(5px);
+box-shadow:0 8px 18px #7138E833;
+}
+
+.main{
+margin-left:225px;
+padding:30px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:22px;
+}
+
+.header h1{
+font-size:27px;
+margin:0;
+font-weight:900;
+}
+
+.sub{
+font-size:12px;
+color:#968BAE;
+margin-top:7px;
+}
+
+.date{
+background:#F0EAFE;
+color:#7138E8;
+padding:12px 18px;
+border-radius:30px;
+font-size:11px;
+font-weight:700;
+}
+
+.hero{
+position:relative;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:25px 35px;
+border-radius:24px;
+background:linear-gradient(115deg,#EAE2FF,#F7F4FF,#E4F3FF);
+margin-bottom:22px;
+min-height:245px;
+}
+
+.hero:before{
+content:"";
+position:absolute;
+width:250px;
+height:250px;
+border-radius:50%;
+background:#FFFFFF80;
+right:30%;
+top:-140px;
+animation:float 6s infinite ease-in-out;
+}
+
+.hero h2{
+font-size:35px;
+line-height:1.2;
+margin:10px 0;
+position:relative;
+}
+
+.hero h2 span{
+color:#7138E8;
+}
+
+.hero p{
+font-size:13px;
+color:#80749E;
+}
+
+.hero-tag{
+font-size:11px;
+font-weight:800;
+letter-spacing:2px;
+color:#7138E8;
+}
+
+.hero-badge{
+display:inline-block;
+padding:11px 17px;
+background:#7138E8;
+color:white;
+border-radius:25px;
+font-size:11px;
+font-weight:700;
+margin-top:10px;
+}
+
+.scooter{
+width:40%;
+max-width:390px;
+animation:ride 4s ease-in-out infinite;
+position:relative;
+}
+
+.kpis{
+display:grid;
+grid-template-columns:repeat(6,minmax(0,1fr));
+gap:13px;
+margin-bottom:20px;
+}
+
+.card{
+background:white;
+border:1px solid #EEE8FA;
+padding:17px;
+border-radius:18px;
+box-shadow:0 5px 18px #47307C0A;
+transition:.35s;
+animation:appear .7s ease both;
+}
+
+.card:hover{
+transform:translateY(-7px);
+box-shadow:0 13px 28px #7138E822;
+}
+
+.icon{
+width:36px;
+height:36px;
+border-radius:12px;
+display:grid;
+place-items:center;
+font-size:19px;
+background:#F0EAFE;
+margin-bottom:12px;
+}
+
+.label{
+font-size:10px;
+color:#8A80A2;
+font-weight:700;
+min-height:26px;
+}
+
+.value{
+font-size:22px;
+font-weight:900;
+margin:8px 0;
+letter-spacing:-1px;
+}
+
+.note{
+font-size:9px;
+color:#9A91AD;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr 280px;
+gap:15px;
+margin-bottom:16px;
+}
+
+.panel{
+background:white;
+border:1px solid #EEE8FA;
+border-radius:19px;
+padding:20px;
+box-shadow:0 5px 18px #47307C08;
+animation:appear .9s ease both;
+}
+
+.panel h3{
+font-size:14px;
+margin:0 0 13px;
+}
+
+.chart{
+height:290px;
+width:100%;
+}
+
+.insights{
+background:linear-gradient(145deg,#5127B9,#8751ED);
+color:white;
+border:0;
+}
+
+.insights h3{
+font-size:19px;
+}
+
+.insight{
+font-size:11px;
+line-height:1.7;
+padding:13px 0;
+border-bottom:1px solid #FFFFFF35;
+}
+
+.insight:last-child{border:0}
+
+.bottom{
+display:grid;
+grid-template-columns:1.4fr 1fr 1fr;
+gap:15px;
+}
+
+.summary{
+font-size:12px;
+line-height:2.1;
+color:#776B92;
+}
+
+.footer{
+text-align:center;
+padding:25px;
+font-size:11px;
+color:#A096B4;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(25px)}
+}
+
+@keyframes ride{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-8px)}
+}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(18px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:1200px){
+.kpis{grid-template-columns:repeat(3,1fr)}
+.grid{grid-template-columns:1fr 1fr}
+.bottom{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:750px){
+.sidebar{display:none}
+.main{margin:0;padding:15px}
+.header{display:block}
+.date{display:inline-block;margin-top:12px}
+.hero{display:block}
+.scooter{width:100%;max-width:300px}
+.kpis{grid-template-columns:repeat(2,1fr)}
+.grid,.bottom{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+<div class="logo">Z Zippto</div>
+<div class="logo-sub">NIGHT OWL INTELLIGENCE</div>
+
+<div class="nav active">🏠 &nbsp; Overview</div>
+<div class="nav">📊 &nbsp; Performance</div>
+<div class="nav">🏙️ &nbsp; City Analytics</div>
+<div class="nav">⚙️ &nbsp; Operations</div>
+<div class="nav">🧪 &nbsp; Experiment</div>
+<div class="nav">💡 &nbsp; Insights</div>
+<div class="nav">📄 &nbsp; Reports</div>
+</aside>
+
+<main class="main">
+
+<div class="header">
+<div>
+<h1>Zippto Night Owl 🚀</h1>
+<div class="sub">Executive Business Intelligence Dashboard</div>
+</div>
+<div class="date">📅 28 SEP – 22 NOV 2026</div>
+</div>
+
+<section class="hero">
+
+<div>
+<div class="hero-tag">✦ NIGHT OWL DELIVERY</div>
+<h2>Delivering Beyond<br><span>Midnight.</span></h2>
+<p>Turning Night Orders into Business Growth</p>
+<div class="hero-badge">🚀 EXPLORE NIGHT PERFORMANCE</div>
+</div>
+
+<div class="scooter">
+<svg viewBox="0 0 500 300" width="100%">
+<ellipse cx="270" cy="260" rx="190" ry="17" fill="#DCD2F7"/>
+<circle cx="135" cy="225" r="43" fill="#292344"/>
+<circle cx="135" cy="225" r="23" fill="#E8E1FF"/>
+<circle cx="135" cy="225" r="9" fill="#8B5CF6"/>
+<circle cx="380" cy="225" r="43" fill="#292344"/>
+<circle cx="380" cy="225" r="23" fill="#E8E1FF"/>
+<circle cx="380" cy="225" r="9" fill="#8B5CF6"/>
+<path d="M130 205 L175 160 Q190 145 220 150 L320 170 Q350 180 380 205 L340 218 L200 218Z" fill="#7138E8"/>
+<path d="M195 153 L270 153 L300 180 L205 180Z" fill="#A78BFA"/>
+<path d="M195 142 Q240 125 290 145" stroke="#292344" stroke-width="15" stroke-linecap="round" fill="none"/>
+<path d="M325 170 L350 105 L375 105" stroke="#292344" stroke-width="10" fill="none"/>
+<circle cx="375" cy="145" r="15" fill="#FDE68A"/>
+<rect x="215" y="65" width="105" height="72" rx="13" fill="#F59E0B"/>
+<rect x="225" y="76" width="85" height="50" rx="8" fill="white"/>
+<text x="267" y="108" text-anchor="middle" font-size="25" font-weight="900" fill="#7138E8">Z</text>
+<circle cx="265" cy="35" r="25" fill="#F2B98B"/>
+<path d="M239 32 Q245 0 280 17 L290 35 L240 35Z" fill="#292344"/>
+<path d="M245 65 L300 65 L325 135 L270 150 L230 105Z" fill="#22C7A9"/>
+<path d="M250 100 L205 145" stroke="#F2B98B" stroke-width="14" stroke-linecap="round"/>
+</svg>
+</div>
+
+</section>
+
+<section class="kpis">
+
+<div class="card">
+<div class="icon">📦</div>
+<div class="label">Total Delivered Orders</div>
+<div class="value counter" data-value="316981">0</div>
+<div class="note">All 16 Weeks</div>
+</div>
+
+<div class="card">
+<div class="icon">🌙</div>
+<div class="label">Night Delivered Orders</div>
+<div class="value counter" data-value="29422">0</div>
+<div class="note">Since Launch</div>
+</div>
+
+<div class="card">
+<div class="icon">👥</div>
+<div class="label">Night Repeat Rate</div>
+<div class="value counter" data-value="85.72" data-suffix="%">0</div>
+<div class="note">Customer Retention</div>
+</div>
+
+<div class="card">
+<div class="icon">🛍️</div>
+<div class="label">Night AOV</div>
+<div class="value">₹475.08</div>
+<div class="note">Day: ₹575.30</div>
+</div>
+
+<div class="card">
+<div class="icon">📉</div>
+<div class="label">Night Contribution</div>
+<div class="value">-₹6.36L</div>
+<div class="note">Total Night Margin</div>
+</div>
+
+<div class="card">
+<div class="icon">🏆</div>
+<div class="label">Experiment Lift</div>
+<div class="value counter" data-value="14.37" data-suffix="%">0</div>
+<div class="note">Observed Lift</div>
+</div>
+
+</section>
+
+<section class="grid">
+
+<div class="panel">
+<h3>📊 Revenue by City</h3>
+<div id="revenue" class="chart"></div>
+</div>
+
+<div class="panel">
+<h3>⚖️ Night Contribution Margin by City</h3>
+<div id="margin" class="chart"></div>
+</div>
+
+<div class="panel insights">
+<h3>💡 Key Insights</h3>
+<div class="insight">📈 Night repeat rate is 85.72%, indicating strong repeat usage.</div>
+<div class="insight">🛍️ Night AOV is lower than daytime AOV.</div>
+<div class="insight">⏱️ Night on-time delivery is 80.31% vs 66.58% in day.</div>
+<div class="insight">⚠️ All four cities show negative night contribution margin.</div>
+<div class="insight">⭐ Free delivery experiment shows 14.37% observed lift.</div>
+</div>
+
+</section>
+
+<section class="bottom">
+
+<div class="panel">
+<h3>📊 Night vs Day Performance</h3>
+<div id="performance" class="chart"></div>
+</div>
+
+<div class="panel">
+<h3>🧪 Free Delivery Experiment</h3>
+<div id="experiment" class="chart"></div>
+<p style="text-align:center;font-size:11px;color:#8A80A2">
+Control: 0.7124 | Free Delivery: 0.8148
+</p>
+</div>
+
+<div class="panel">
+<h3>📌 Business Summary</h3>
+<div class="summary">
+<b>Night Orders:</b> 29,422<br>
+<b>Day Orders:</b> 144,756<br>
+<b>Night Order Share:</b> 16.89%<br>
+<b>Night Store Cost:</b> ₹20,60,800<br>
+<b>Night Avg Margin:</b> -₹21.61<br>
+<b>Day Avg Margin:</b> ₹96.85<br>
+<b>Night Refund:</b> 3.56%<br>
+<b>Day Refund:</b> 1.62%
+</div>
+</div>
+
+</section>
+
+<div class="footer">
+<b style="color:#7138E8">Z ZIPPTO NIGHT OWL</b>
+| Analytics • Business Intelligence • Smarter Decisions
+<br><br>Executive Analytics Report
+</div>
+
+</main>
+
+<script>
+
+const D = {"revenue": {"labels": ["Bengaluru", "Mumbai", "Gurugram", "Hyderabad"], "values": [33008656.11, 29965402.92, 17494759.49, 17326037.2], "colors": ["#7550E8", "#9B78F5", "#B79AF9", "#D2C2FF"]}, "margin": {"labels": ["Bengaluru", "Mumbai", "Gurugram", "Hyderabad"], "values": [-19573.6, -85654.19, -266376.77, -264299.63]}, "performance": {"labels": ["AOV", "On-Time", "Refund", "Margin / Order"], "night": [475.08, 80.31, 3.56, -21.61], "day": [575.3, 66.58, 1.62, 96.85]}};
+
+const common = {
+responsive:true,
+displayModeBar:false
+};
+
+Plotly.newPlot("revenue",[{
+x:D.revenue.labels,
+y:D.revenue.values,
+type:"bar",
+marker:{color:D.revenue.colors},
+text:["₹3.30 Cr","₹3.00 Cr","₹1.75 Cr","₹1.73 Cr"],
+textposition:"outside",
+hovertemplate:"%{x}<br>GMV: ₹%{y:,.0f}<extra></extra>"
+}],{
+height:290,
+margin:{l:10,r:10,t:30,b:35},
+paper_bgcolor:"rgba(0,0,0,0)",
+plot_bgcolor:"rgba(0,0,0,0)",
+font:{color:"#51466D"},
+yaxis:{showticklabels:false,gridcolor:"#F0EBF8"},
+xaxis:{showgrid:false}
+},common);
+
+Plotly.newPlot("margin",[{
+x:D.margin.labels,
+y:D.margin.values,
+type:"bar",
+marker:{color:["#F4A0C5","#EC78AA","#DB5590","#C84282"]},
+text:["-₹19.6K","-₹85.7K","-₹2.66L","-₹2.64L"],
+textposition:"outside",
+hovertemplate:"%{x}<br>Margin: ₹%{y:,.2f}<extra></extra>"
+}],{
+height:290,
+margin:{l:15,r:15,t:35,b:35},
+paper_bgcolor:"rgba(0,0,0,0)",
+plot_bgcolor:"rgba(0,0,0,0)",
+font:{color:"#51466D"},
+yaxis:{gridcolor:"#F0EBF8"},
+xaxis:{showgrid:false}
+},common);
+
+Plotly.newPlot("performance",[
+{
+x:D.performance.labels,
+y:D.performance.night,
+name:"Night",
+type:"bar",
+marker:{color:"#8755E9"}
+},
+{
+x:D.performance.labels,
+y:D.performance.day,
+name:"Day",
+type:"bar",
+marker:{color:"#27C6A6"}
+}
+],{
+barmode:"group",
+height:290,
+margin:{l:30,r:10,t:30,b:65},
+paper_bgcolor:"rgba(0,0,0,0)",
+plot_bgcolor:"rgba(0,0,0,0)",
+font:{color:"#51466D"},
+legend:{orientation:"h",y:1.12},
+yaxis:{gridcolor:"#F0EBF8"}
+},common);
+
+Plotly.newPlot("experiment",[{
+type:"pie",
+labels:["Control","Free Delivery"],
+values:[0.7124,0.8148],
+hole:.72,
+marker:{colors:["#A78BFA","#27C6A6"]},
+textinfo:"label"
+}],{
+height:235,
+margin:{l:10,r:10,t:10,b:10},
+showlegend:false,
+paper_bgcolor:"rgba(0,0,0,0)",
+annotations:[{
+text:"<b>14.37%</b><br>Lift",
+showarrow:false,
+font:{size:22,color:"#7138E8"}
+}]
+},common);
+
+// Animated KPI counters
+
+document.querySelectorAll(".counter").forEach(el=>{
+const target=Number(el.dataset.value);
+const suffix=el.dataset.suffix||"";
+const start=performance.now();
+
+function update(now){
+const p=Math.min((now-start)/1600,1);
+const eased=1-Math.pow(1-p,4);
+const value=target*eased;
+el.textContent=(Number.isInteger(target)?
+Math.round(value).toLocaleString("en-IN"):
+value.toFixed(2))+suffix;
+
+if(p<1)requestAnimationFrame(update);
+}
+requestAnimationFrame(update);
+});
+
+// Sidebar interaction
+
+document.querySelectorAll(".nav").forEach(item=>{
+item.addEventListener("click",()=>{
+document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));
+item.classList.add("active");
+});
+});
+
+</script>
+</body>
+</html>
