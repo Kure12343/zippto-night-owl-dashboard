@@ -1,0 +1,24 @@
+Question,Metric,Value,Query
+Q1,Total Delivered Orders - All 16 Weeks,316981.0,orders_clean[orders_clean['status'] == 'DELIVERED'].shape[0]
+Q2,Net GMV - Bengaluru,33008656.11,since_launch[since_launch['city'] == 'Bengaluru']['gmv'].sum()
+Q2,Net GMV - Mumbai,29965402.92,since_launch[since_launch['city'] == 'Mumbai']['gmv'].sum()
+Q2,Net GMV - Gurugram,17494759.49,since_launch[since_launch['city'] == 'Gurugram']['gmv'].sum()
+Q2,Net GMV - Hyderabad,17326037.2,since_launch[since_launch['city'] == 'Hyderabad']['gmv'].sum()
+Q3,Night Delivered Orders,29422.0,len(night_data)
+Q4,Night AOV,475.08,night_data['gmv'].mean()
+Q4,Day AOV,575.3,day_data['gmv'].mean()
+Q5,Night On-Time Delivery (%),80.31,night_data['on_time'].mean() * 100
+Q5,Day On-Time Delivery (%),66.58,day_data['on_time'].mean() * 100
+Q6,Night Contribution Margin,-635904.19,night_data['contribution_margin'].sum()
+Q6,Day Contribution Margin,14019460.89,day_data['contribution_margin'].sum()
+Q7,Hyderabad Night Avg Margin,-52.15,night_data[night_data['city'] == 'Hyderabad']['contribution_margin'].mean()
+Q7,Gurugram Night Avg Margin,-50.67,night_data[night_data['city'] == 'Gurugram']['contribution_margin'].mean()
+Q7,Mumbai Night Avg Margin,-9.52,night_data[night_data['city'] == 'Mumbai']['contribution_margin'].mean()
+Q7,Bengaluru Night Avg Margin,-1.94,night_data[night_data['city'] == 'Bengaluru']['contribution_margin'].mean()
+Q8,Night Repeat Rate (%),85.72,(night_customers.ge(2).sum() / len(night_customers)) * 100
+Q9,Night Refund Rate (%),3.56,"refund_summary.loc['Night', 'refund_rate']"
+Q9,Day Refund Rate (%),1.62,"refund_summary.loc['Day', 'refund_rate']"
+Q10,Exact Duplicate Rows Removed,1133.0,"Exact duplicate rows identified during raw-data cleaning = 1,133"
+Q10,Total Rows Excluded During Cleaning,4602.0,"len(raw_orders) - len(cleaned_orders) = 4,602"
+Q11,UTC Timestamp Rows,102224.0,orders['created_at'].astype(str).str.endswith('Z').sum()
+Q12,Free Delivery Experiment Lift (%),14.37,((free_delivery_avg_orders_per_user - control_avg_orders_per_user) / control_avg_orders_per_user) * 100
