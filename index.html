@@ -591,14 +591,35 @@ requestAnimationFrame(update);
 });
 
 // Sidebar interaction
+const sections = {
+  "Overview": ".hero",
+  "Performance": "#performance",
+  "City Analytics": "#revenue",
+  "Operations": ".summary",
+  "Experiment": "#experiment",
+  "Insights": ".insights"
+};
 
-document.querySelectorAll(".nav").forEach(item=>{
-item.addEventListener("click",()=>{
-document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));
-item.classList.add("active");
-});
-});
+document.querySelectorAll(".nav").forEach(item => {
+  item.addEventListener("click", () => {
+    const label = item.textContent.trim().split(/\s+/).slice(1).join(" ");
 
-</script>
-</body>
-</html>
+    if (label === "Reports") {
+      window.open(
+        "Zippto_CFO_Executive_Report%20(3).pdf",
+        "_blank",
+        "noopener"
+      );
+      return;
+    }
+
+    const target = document.querySelector(sections[label]);
+    if (!target) return;
+
+    document.querySelectorAll(".nav").forEach(x => {
+      x.classList.remove("active");
+    });
+    item.classList.add("active");
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
