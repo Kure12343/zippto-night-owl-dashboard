@@ -1,4 +1,5 @@
-
+?variant="standard" id="82641" title="Complete Zippto Night Owl Dashboard HTML Code"}
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -7,11 +8,9 @@
 <title>Zippto Night Owl Dashboard</title>
 
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-
 *{box-sizing:border-box}
 
 body{
@@ -19,6 +18,7 @@ margin:0;
 font-family:Inter,sans-serif;
 background:#F8F7FC;
 color:#292044;
+scroll-behavior:smooth;
 }
 
 .sidebar{
@@ -28,21 +28,11 @@ height:100vh;
 background:white;
 border-right:1px solid #eee8fa;
 padding:30px 19px;
+z-index:100;
 }
 
-.logo{
-font-size:30px;
-font-weight:900;
-color:#7138E8;
-margin-bottom:5px;
-}
-
-.logo-sub{
-font-size:10px;
-letter-spacing:2px;
-color:#988DAF;
-margin-bottom:40px;
-}
+.logo{font-size:30px;font-weight:900;color:#7138E8;margin-bottom:5px}
+.logo-sub{font-size:10px;letter-spacing:2px;color:#988DAF;margin-bottom:40px}
 
 .nav{
 padding:14px;
@@ -62,10 +52,7 @@ transform:translateX(5px);
 box-shadow:0 8px 18px #7138E833;
 }
 
-.main{
-margin-left:225px;
-padding:30px;
-}
+.main{margin-left:225px;padding:30px}
 
 .header{
 display:flex;
@@ -74,26 +61,9 @@ align-items:center;
 margin-bottom:22px;
 }
 
-.header h1{
-font-size:27px;
-margin:0;
-font-weight:900;
-}
-
-.sub{
-font-size:12px;
-color:#968BAE;
-margin-top:7px;
-}
-
-.date{
-background:#F0EAFE;
-color:#7138E8;
-padding:12px 18px;
-border-radius:30px;
-font-size:11px;
-font-weight:700;
-}
+.header h1{font-size:27px;margin:0;font-weight:900}
+.sub{font-size:12px;color:#968BAE;margin-top:7px}
+.date{background:#F0EAFE;color:#7138E8;padding:12px 18px;border-radius:30px;font-size:11px;font-weight:700}
 
 .hero{
 position:relative;
@@ -120,46 +90,13 @@ top:-140px;
 animation:float 6s infinite ease-in-out;
 }
 
-.hero h2{
-font-size:35px;
-line-height:1.2;
-margin:10px 0;
-position:relative;
-}
+.hero h2{font-size:35px;line-height:1.2;margin:10px 0;position:relative}
+.hero h2 span{color:#7138E8}
+.hero p{font-size:13px;color:#80749E}
+.hero-tag{font-size:11px;font-weight:800;letter-spacing:2px;color:#7138E8}
+.hero-badge{display:inline-block;padding:11px 17px;background:#7138E8;color:white;border-radius:25px;font-size:11px;font-weight:700;margin-top:10px}
 
-.hero h2 span{
-color:#7138E8;
-}
-
-.hero p{
-font-size:13px;
-color:#80749E;
-}
-
-.hero-tag{
-font-size:11px;
-font-weight:800;
-letter-spacing:2px;
-color:#7138E8;
-}
-
-.hero-badge{
-display:inline-block;
-padding:11px 17px;
-background:#7138E8;
-color:white;
-border-radius:25px;
-font-size:11px;
-font-weight:700;
-margin-top:10px;
-}
-
-.scooter{
-width:40%;
-max-width:390px;
-animation:ride 4s ease-in-out infinite;
-position:relative;
-}
+.scooter{width:40%;max-width:390px;animation:ride 4s ease-in-out infinite;position:relative}
 
 .kpis{
 display:grid;
@@ -178,40 +115,11 @@ transition:.35s;
 animation:appear .7s ease both;
 }
 
-.card:hover{
-transform:translateY(-7px);
-box-shadow:0 13px 28px #7138E822;
-}
-
-.icon{
-width:36px;
-height:36px;
-border-radius:12px;
-display:grid;
-place-items:center;
-font-size:19px;
-background:#F0EAFE;
-margin-bottom:12px;
-}
-
-.label{
-font-size:10px;
-color:#8A80A2;
-font-weight:700;
-min-height:26px;
-}
-
-.value{
-font-size:22px;
-font-weight:900;
-margin:8px 0;
-letter-spacing:-1px;
-}
-
-.note{
-font-size:9px;
-color:#9A91AD;
-}
+.card:hover{transform:translateY(-7px);box-shadow:0 13px 28px #7138E822}
+.icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:#F0EAFE;margin-bottom:12px}
+.label{font-size:10px;color:#8A80A2;font-weight:700;min-height:26px}
+.value{font-size:22px;font-weight:900;margin:8px 0;letter-spacing:-1px}
+.note{font-size:9px;color:#9A91AD}
 
 .grid{
 display:grid;
@@ -229,15 +137,8 @@ box-shadow:0 5px 18px #47307C08;
 animation:appear .9s ease both;
 }
 
-.panel h3{
-font-size:14px;
-margin:0 0 13px;
-}
-
-.chart{
-height:290px;
-width:100%;
-}
+.panel h3{font-size:14px;margin:0 0 13px}
+.chart{height:290px;width:100%}
 
 .insights{
 background:linear-gradient(145deg,#5127B9,#8751ED);
@@ -245,17 +146,8 @@ color:white;
 border:0;
 }
 
-.insights h3{
-font-size:19px;
-}
-
-.insight{
-font-size:11px;
-line-height:1.7;
-padding:13px 0;
-border-bottom:1px solid #FFFFFF35;
-}
-
+.insights h3{font-size:19px}
+.insight{font-size:11px;line-height:1.7;padding:13px 0;border-bottom:1px solid #FFFFFF35}
 .insight:last-child{border:0}
 
 .bottom{
@@ -264,18 +156,8 @@ grid-template-columns:1.4fr 1fr 1fr;
 gap:15px;
 }
 
-.summary{
-font-size:12px;
-line-height:2.1;
-color:#776B92;
-}
-
-.footer{
-text-align:center;
-padding:25px;
-font-size:11px;
-color:#A096B4;
-}
+.summary{font-size:12px;line-height:2.1;color:#776B92}
+.footer{text-align:center;padding:25px;font-size:11px;color:#A096B4}
 
 @keyframes float{
 0%,100%{transform:translateY(0)}
@@ -308,7 +190,6 @@ to{opacity:1;transform:translateY(0)}
 .kpis{grid-template-columns:repeat(2,1fr)}
 .grid,.bottom{grid-template-columns:1fr}
 }
-
 </style>
 </head>
 
@@ -337,8 +218,7 @@ to{opacity:1;transform:translateY(0)}
 <div class="date">📅 28 SEP – 22 NOV 2026</div>
 </div>
 
-<section class="hero">
-
+<section class="hero" id="overview">
 <div>
 <div class="hero-tag">✦ NIGHT OWL DELIVERY</div>
 <h2>Delivering Beyond<br><span>Midnight.</span></h2>
@@ -369,52 +249,21 @@ to{opacity:1;transform:translateY(0)}
 <path d="M250 100 L205 145" stroke="#F2B98B" stroke-width="14" stroke-linecap="round"/>
 </svg>
 </div>
-
 </section>
 
 <section class="kpis">
 
-<div class="card">
-<div class="icon">📦</div>
-<div class="label">Total Delivered Orders</div>
-<div class="value counter" data-value="316981">0</div>
-<div class="note">All 16 Weeks</div>
-</div>
+<div class="card"><div class="icon">📦</div><div class="label">Total Delivered Orders</div><div class="value counter" data-value="316981">0</div><div class="note">All 16 Weeks</div></div>
 
-<div class="card">
-<div class="icon">🌙</div>
-<div class="label">Night Delivered Orders</div>
-<div class="value counter" data-value="29422">0</div>
-<div class="note">Since Launch</div>
-</div>
+<div class="card"><div class="icon">🌙</div><div class="label">Night Delivered Orders</div><div class="value counter" data-value="29422">0</div><div class="note">Since Launch</div></div>
 
-<div class="card">
-<div class="icon">👥</div>
-<div class="label">Night Repeat Rate</div>
-<div class="value counter" data-value="85.72" data-suffix="%">0</div>
-<div class="note">Customer Retention</div>
-</div>
+<div class="card"><div class="icon">👥</div><div class="label">Night Repeat Rate</div><div class="value counter" data-value="85.72" data-suffix="%">0</div><div class="note">Customer Retention</div></div>
 
-<div class="card">
-<div class="icon">🛍️</div>
-<div class="label">Night AOV</div>
-<div class="value">₹475.08</div>
-<div class="note">Day: ₹575.30</div>
-</div>
+<div class="card"><div class="icon">🛍️</div><div class="label">Night AOV</div><div class="value">₹475.08</div><div class="note">Day: ₹575.30</div></div>
 
-<div class="card">
-<div class="icon">📉</div>
-<div class="label">Night Contribution</div>
-<div class="value">-₹6.36L</div>
-<div class="note">Total Night Margin</div>
-</div>
+<div class="card"><div class="icon">📉</div><div class="label">Night Contribution</div><div class="value">-₹6.36L</div><div class="note">Total Night Margin</div></div>
 
-<div class="card">
-<div class="icon">🏆</div>
-<div class="label">Experiment Lift</div>
-<div class="value counter" data-value="14.37" data-suffix="%">0</div>
-<div class="note">Observed Lift</div>
-</div>
+<div class="card"><div class="icon">🏆</div><div class="label">Experiment Lift</div><div class="value counter" data-value="14.37" data-suffix="%">0</div><div class="note">Observed Lift</div></div>
 
 </section>
 
@@ -482,12 +331,24 @@ Control: 0.7124 | Free Delivery: 0.8148
 
 <script>
 
-const D = {"revenue": {"labels": ["Bengaluru", "Mumbai", "Gurugram", "Hyderabad"], "values": [33008656.11, 29965402.92, 17494759.49, 17326037.2], "colors": ["#7550E8", "#9B78F5", "#B79AF9", "#D2C2FF"]}, "margin": {"labels": ["Bengaluru", "Mumbai", "Gurugram", "Hyderabad"], "values": [-19573.6, -85654.19, -266376.77, -264299.63]}, "performance": {"labels": ["AOV", "On-Time", "Refund", "Margin / Order"], "night": [475.08, 80.31, 3.56, -21.61], "day": [575.3, 66.58, 1.62, 96.85]}};
-
-const common = {
-responsive:true,
-displayModeBar:false
+const D = {
+revenue:{
+labels:["Bengaluru","Mumbai","Gurugram","Hyderabad"],
+values:[33008656.11,29965402.92,17494759.49,17326037.2],
+colors:["#7550E8","#9B78F5","#B79AF9","#D2C2FF"]
+},
+margin:{
+labels:["Bengaluru","Mumbai","Gurugram","Hyderabad"],
+values:[-19573.6,-85654.19,-266376.77,-264299.63]
+},
+performance:{
+labels:["AOV","On-Time","Refund","Margin / Order"],
+night:[475.08,80.31,3.56,-21.61],
+day:[575.3,66.58,1.62,96.85]
+}
 };
+
+const common={responsive:true,displayModeBar:false};
 
 Plotly.newPlot("revenue",[{
 x:D.revenue.labels,
@@ -571,7 +432,6 @@ font:{size:22,color:"#7138E8"}
 },common);
 
 // Animated KPI counters
-
 document.querySelectorAll(".counter").forEach(el=>{
 const target=Number(el.dataset.value);
 const suffix=el.dataset.suffix||"";
@@ -581,6 +441,7 @@ function update(now){
 const p=Math.min((now-start)/1600,1);
 const eased=1-Math.pow(1-p,4);
 const value=target*eased;
+
 el.textContent=(Number.isInteger(target)?
 Math.round(value).toLocaleString("en-IN"):
 value.toFixed(2))+suffix;
@@ -590,36 +451,39 @@ if(p<1)requestAnimationFrame(update);
 requestAnimationFrame(update);
 });
 
-// Sidebar interaction
-const sections = {
-  "Overview": ".hero",
-  "Performance": "#performance",
-  "City Analytics": "#revenue",
-  "Operations": ".summary",
-  "Experiment": "#experiment",
-  "Insights": ".insights"
+// Sidebar navigation
+const sections={
+"Overview":"#overview",
+"Performance":"#performance",
+"City Analytics":"#revenue",
+"Operations":".summary",
+"Experiment":"#experiment",
+"Insights":".insights"
 };
 
-document.querySelectorAll(".nav").forEach(item => {
-  item.addEventListener("click", () => {
-    const label = item.textContent.trim().split(/\s+/).slice(1).join(" ");
+document.querySelectorAll(".nav").forEach(item=>{
+item.addEventListener("click",()=>{
+const label=item.textContent.trim().replace(/^[^\s]+\s+/,"");
 
-    if (label === "Reports") {
-      window.open(
-        "Zippto_CFO_Executive_Report%20(3).pdf",
-        "_blank",
-        "noopener"
-      );
-      return;
-    }
+if(label==="Reports"){
+window.open("Zippto_CFO_Executive_Report%20(3).pdf","_blank","noopener");
+return;
+}
 
-    const target = document.querySelector(sections[label]);
-    if (!target) return;
+const target=document.querySelector(sections[label]);
+if(!target)return;
 
-    document.querySelectorAll(".nav").forEach(x => {
-      x.classList.remove("active");
-    });
-    item.classList.add("active");
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
+document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));
+item.classList.add("active");
+
+target.scrollIntoView({
+behavior:"smooth",
+block:"start"
 });
+});
+});
+
+</script>
+</body>
+</html>
+```
